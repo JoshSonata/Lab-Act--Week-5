@@ -1,0 +1,438 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@400;500;600&display=swap');
+
+/* --- CSS Variables --- */
+:root {
+  --bg: #0f0f13;
+  --surface: #1a1a24;
+  --border: #2e2e42;
+  --accent: #7c6af7;
+  --accent-light: #a399ff;
+  --green: #3ecf8e;
+  --red: #f96363;
+  --yellow: #f9c363;
+  --text: #e8e8f0;
+  --muted: #7a7a9a;
+  --timer-ok: #3ecf8e;
+  --timer-warn: #f9c363;
+  --timer-danger: #f96363;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+}
+
+/* --- Container --- */
+.container {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+/* --- Header --- */
+header {
+  margin-bottom: 2rem;
+  border-left: 4px solid var(--accent);
+  padding-left: 1rem;
+}
+
+header h1 {
+  font-family: 'Space Mono', monospace;
+  font-size: 1.8rem;
+  letter-spacing: -0.5px;
+  color: var(--text);
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-top: 0.2rem;
+}
+
+/* --- Add Section --- */
+.add-section {
+  display: flex;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+input[type="text"] {
+  flex: 1;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+input[type="text"]:focus {
+  border-color: var(--accent);
+}
+
+input[type="text"]::placeholder {
+  color: var(--muted);
+}
+
+button {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 0.7rem 1.2rem;
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, opacity 0.2s;
+}
+
+button:hover:not(:disabled) {
+  background: var(--accent-light);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Loading state on add button */
+#addBtn.loading {
+  position: relative;
+  color: transparent;
+}
+
+#addBtn.loading::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 2px solid #fff;
+  border-top-color: transparent;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: spin 0.6s linear infinite;
+}
+
+/* --- Search Section --- */
+.search-section {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.search-section input {
+  flex: 1;
+}
+
+#searchStatus {
+  font-size: 0.8rem;
+  color: var(--muted);
+  min-width: 80px;
+  font-style: italic;
+}
+
+/* --- Filter Section --- */
+.filter-section {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  background: var(--surface);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 0.45rem 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.filter-btn.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+#refreshBtn {
+  margin-left: auto;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  font-size: 0.85rem;
+}
+
+#refreshBtn:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--surface);
+}
+
+/* --- Task List --- */
+#taskList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.task-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.9rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  animation: slideIn 0.25s ease;
+  transition: border-color 0.2s;
+}
+
+.task-item:hover {
+  border-color: var(--accent);
+}
+
+.task-item.completed {
+  opacity: 0.55;
+  border-color: var(--green);
+}
+
+.task-item.expired {
+  border-color: var(--red);
+  opacity: 0.65;
+}
+
+/* Checkbox */
+.task-item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* Task text */
+.task-text {
+  flex: 1;
+  font-size: 0.95rem;
+}
+
+.task-item.completed .task-text {
+  text-decoration: line-through;
+}
+
+.task-item.expired .task-text::after {
+  content: ' [EXPIRED]';
+  color: var(--red);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* Timer display */
+.task-timer {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.85rem;
+  padding: 0.25rem 0.55rem;
+  border-radius: 6px;
+  background: rgba(255,255,255,0.05);
+  min-width: 56px;
+  text-align: center;
+  color: var(--timer-ok);
+  transition: color 0.3s;
+}
+
+.task-timer.warn {
+  color: var(--timer-warn);
+}
+
+.task-timer.danger {
+  color: var(--timer-danger);
+}
+
+.task-timer.expired-label {
+  color: var(--red);
+  font-size: 0.75rem;
+}
+
+/* Pause/Resume button */
+.pause-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 0.3rem 0.6rem;
+  font-size: 0.75rem;
+  border-radius: 6px;
+}
+
+.pause-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--surface);
+}
+
+/* Delete button */
+.delete-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 0.3rem 0.6rem;
+  font-size: 0.8rem;
+  border-radius: 6px;
+}
+
+.delete-btn:hover {
+  border-color: var(--red);
+  color: var(--red);
+  background: transparent;
+}
+
+/* --- Empty message --- */
+#emptyMsg {
+  text-align: center;
+  color: var(--muted);
+  padding: 2rem;
+  font-style: italic;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* --- Loading Overlay --- */
+#loadingOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 10, 18, 0.85);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  z-index: 100;
+  font-family: 'Space Mono', monospace;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+/* --- Confirm Dialog --- */
+#confirmDialog {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 10, 18, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+}
+
+.dialog-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem 2rem;
+  text-align: center;
+  max-width: 320px;
+  width: 100%;
+}
+
+.dialog-box p {
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+}
+
+.countdown-msg {
+  color: var(--muted);
+  font-size: 0.8rem !important;
+  margin-bottom: 1rem !important;
+}
+
+.dialog-buttons {
+  display: flex;
+  gap: 0.7rem;
+  justify-content: center;
+}
+
+#confirmYes {
+  background: var(--red);
+}
+
+#confirmYes:hover {
+  background: #ff7a7a;
+}
+
+#confirmNo {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+/* --- Notifications --- */
+#notifications {
+  position: fixed;
+  top: 1.2rem;
+  right: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  z-index: 300;
+}
+
+.notification {
+  padding: 0.65rem 1.1rem;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  animation: slideInRight 0.25s ease;
+  min-width: 180px;
+}
+
+.notification.success { background: var(--green); color: #0a2a1a; }
+.notification.error   { background: var(--red);   color: #2a0a0a; }
+.notification.warning { background: var(--yellow); color: #2a1e0a; }
+
+.notification.fade-out {
+  animation: fadeOut 0.3s ease forwards;
+}
+
+/* --- Animations --- */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeOut {
+  to { opacity: 0; transform: translateX(30px); }
+}

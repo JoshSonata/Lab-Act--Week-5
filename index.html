@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Async Task Dashboard – PF 102</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="notifications"></div>
+
+  <div id="loadingOverlay" class="hidden">
+    <div class="spinner"></div>
+    <p>Refreshing tasks...</p>
+  </div>
+
+  <div id="confirmDialog" class="hidden">
+    <div class="dialog-box">
+      <p>Delete this task?</p>
+      <p id="countdownMsg" class="countdown-msg">Auto-cancels in <span id="dialogTimer">5</span>s</p>
+      <div class="dialog-buttons">
+        <button id="confirmYes">Yes, Delete</button>
+        <button id="confirmNo">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <header>
+      <h1>Task Dashboard</h1>
+      <p class="subtitle">PF 102 – Week 5 Lab</p>
+    </header>
+
+    <section class="add-section">
+      <input type="text" id="taskInput" placeholder="Enter a new task..." maxlength="80"/>
+      <button id="addBtn" onclick="handleAddTask()">Add Task</button>
+    </section>
+
+    <section class="search-section">
+      <input type="text" id="search" placeholder="Search tasks..."/>
+      <span id="searchStatus"></span>
+    </section>
+
+    <section class="filter-section">
+      <button class="filter-btn active" onclick="setFilter('all', this)">All</button>
+      <button class="filter-btn" onclick="setFilter('active', this)">Active</button>
+      <button class="filter-btn" onclick="setFilter('completed', this)">Completed</button>
+      <button class="filter-btn" onclick="setFilter('expired', this)">Expired</button>
+      <button id="refreshBtn" onclick="refreshTasks()">⟳ Refresh</button>
+    </section>
+
+    <ul id="taskList"></ul>
+
+    <p id="emptyMsg" class="hidden">No tasks found.</p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
